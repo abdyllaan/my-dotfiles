@@ -1,0 +1,236 @@
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 30,
+  "spacing": 4,
+
+  "modules-left": [
+    "custom/launcher",
+    "sway/workspaces",
+    "pulseaudio",
+    "tray",
+    "sway/mode",
+    "custom/media"
+
+    // "cava",
+  ],
+
+  "modules-center": [
+        "sway/scratchpad",
+    "sway/window"
+  ],
+
+  "modules-right": [
+    "idle_inhibitor",
+    "network",
+    "cpu",
+    "memory",
+    // "backlight",
+    // "battery",
+    "clock",
+    "custom/notification"
+  ],
+"custom/notification": {
+  "tooltip": false,
+  "format": "{icon}",
+  "return-type": "json",
+  "exec": "swaync-client -swb",
+  "on-click": "swaync-client -t",
+  "on-click-right": "swaync-client -d",
+  "escape": true,
+  "format-icons": {
+    "notification": "󰂚",
+    "none": "󰂜",
+    "dnd-notification": "󰂛",
+    "dnd-none": "󰂛"
+  }
+},
+
+  "custom/launcher": {
+    "format": " "
+,
+    "on-click": "exec wofi --show drun",
+    "tooltip": false
+  },
+    "sway/mode": {
+        "format": " {}"
+    },
+  "keyboard-state": {
+    "numlock": true,
+    "capslock": true,
+    "format": "{name} {icon}",
+    "format-icons": {
+      "locked": "",
+      "unlocked": ""
+    }
+  },
+"sway/window": {
+  "format": "{title}",
+  "max-length": 48,
+  "separate-outputs": true,
+  "tooltip": false,
+
+  "rewrite": {
+    "^(.*) - Vivaldi$": "  $1",
+    "^(.*) — Vivaldi$": "  $1",
+
+    "^(.*) - Android Studio$": "  $1",
+    "^(.*) — Android Studio$": "  $1",
+
+    "^(.*) - Neovim$": "  $1",
+    "^(.*) — Neovim$": "  $1",
+
+    "^(.*) - foot$": "  $1",
+    "^(.*) — foot$": "  $1",
+
+    "^(.*)$": "󰘔  $1"
+  }
+},
+
+"sway/scratchpad": {
+    "format": "{icon} {count}",
+    "show-empty": false,
+    "format-icons": ["", ""],
+    "return-type": "json",
+    "interval": 3,
+    "exec": "~/.config/waybar/scripts/scratchpad-indicator.sh",
+    "exec-if": "command -v swaymsg >/dev/null",
+    "on-click": "swaymsg scratchpad show",
+    "on-click-right": "swaymsg move scratchpad"
+},
+
+  "sway/workspaces": {
+    "on-click": "activate",
+    "format": "{icon}",
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9"
+    },
+    "persistent-workspaces": {
+      "1": [],
+      "2": []
+
+  
+    }
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "",
+      "deactivated": ""
+    }
+  },
+
+  "tray": {
+    "spacing": 10
+  },
+
+   "clock": {
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "format-alt": "{:%Y-%m-%d}",
+    "interval": 1,
+    "format": "It's {:%A, %d %b %H:%M:%S}"
+   },
+
+//   "clock": {
+//   "interval": 1,
+//   "format": "It's {:%A, %d %b %H:%M:%S}",
+//   "tooltip": true,
+//   "tooltip-format": "<big>{:%B %Y}</big>\n<tt>{calendar}</tt>"
+// },
+
+  "cpu": {
+    "format": "{usage}% ",
+    "tooltip": false
+  },
+
+  "memory": {
+    "format": "{}% ",
+    "on-click-right": "foot -e btop"
+  },
+
+  "backlight": {
+    "format": "{percent}% {icon}",
+    "format-icons": ["", "", "", "", "", "", "", "", ""]
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon}   {capacity}%",
+    "format-charging": "⚡{capacity}%",
+    "format-plugged": "  {capacity}%",
+    "format-icons": ["", "", "", "", ""]
+  },
+
+  "network": {
+    "interval": 1,
+    "format": "{icon}  {bandwidthDownBits}",
+    "format-alt": "{ipaddr}/{cidr} {icon}",
+    "format-alt-click": "click-left",
+    "format-wifi": "{icon}  {bandwidthDownBits}",
+    "format-icons": {
+      "wifi": ["󰤟", "󰤢", "󰤨"],
+      "ethernet": ["󰈀"],
+      "disconnected": ["󰅛"]
+    },
+    "tooltip-format": "{essid} ({signalStrength}%)\nIP: {ipaddr}\nInterface: {ifname}",
+    "on-click-right": "rofi-network-manager"
+  },
+
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-bluetooth": "{icon} {volume}%",
+    "format-bluetooth-muted": " ",
+    "format-muted": "  {format_source}",
+    "format-source": " {volume}%",
+    "format-source-muted": "",
+    "format-icons": {
+      "headphone": " ",
+      "hands-free": "",
+      "headset": "🎧",
+      "phone": "",
+      "portable": "",
+      "car": "",
+      "default": ["", "", ""]
+    },
+    "on-click": "rofi-audio",
+    "on-click-right": "swaymsg exec pavucontrol && swaymsg [app_id=pavucontrol] floating enable"
+  },
+
+
+
+"custom/media": {
+  "format": "{icon} {text}",
+  "return-type": "json",
+  "max-length": 100,
+  "escape": true,
+
+  "format-icons": {
+    "spotify": "",
+    "play": "",
+    "pause": "",
+    "stop": "",
+    "default": "🎜"
+  },
+
+  "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null",
+  "interval": 1,
+
+  "on-click": "playerctl play-pause || mpc toggle",
+  "on-scroll-up": "playerctl next || mpc next",
+  "on-scroll-down": "playerctl previous || mpc prev"
+}
+
+}
+

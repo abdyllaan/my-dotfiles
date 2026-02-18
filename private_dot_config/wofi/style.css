@@ -1,0 +1,65 @@
+/* =========================
+   WOFI – Everblush
+   Compact + Green Outline
+   Sway-friendly
+   ========================= */
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 12px;
+}
+
+/* Window */
+window {
+  background-color: #141b1e;
+  /* border-radius: 12px; */
+  border: 2px solid #8ccf7e; /* Everblush green */
+}
+
+/* Input bar */
+#input {
+  margin: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  background-color: #232a2d;
+  color: #dadada;
+  border: none;
+}
+
+/* Container list */
+#inner-box {
+  margin: 4px 8px 0 8px;
+}
+
+/* Entry */
+#entry {
+  padding: 8px;
+  border-radius: 8px;
+}
+
+/* Selected entry */
+#entry:selected {
+  background-color: #232a2d;
+  color: #8ccf7e;
+}
+
+/* Text */
+#text {
+  color: #dadada;
+}
+
+/* Icon */
+#img {
+  margin-right: 10px;
+}
+
+/* ==== BOTTOM PADDING (INI YANG DIMINTA) ==== */
+#outer-box {
+  padding-bottom: 10px;
+}
+
+/* Scrollbar */
+scrollbar {
+  background: transparent;
+}
+

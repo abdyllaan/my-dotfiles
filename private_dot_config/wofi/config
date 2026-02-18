@@ -1,0 +1,11 @@
+show=drun
+prompt=Search
+width=30%
+lines=7
+location=center
+allow_images=true
+image_size=28
+term=foot
+insensitive=true
+no_actions=true
+

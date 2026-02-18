@@ -1,0 +1,28 @@
+[manager]
+cwd = { fg = "#8ccf7e", bold = true }
+hovered = { bg = "#232a2d" }
+preview_hovered = { bg = "#232a2d" }
+
+[status]
+separator_open = ""
+separator_close = ""
+mode_normal = { fg = "#67b0e8", bold = true }
+mode_select = { fg = "#e5c76b", bold = true }
+mode_unset = { fg = "#b3b9b8" }
+
+[filetype]
+rules = [
+  { mime = "image/*", fg = "#67b0e8" },
+  { mime = "video/*", fg = "#e5c76b" },
+  { mime = "audio/*", fg = "#8ccf7e" },
+  { mime = "application/pdf", fg = "#e57474" },
+  { mime = "text/*", fg = "#b3b9b8" },
+  { name = "*/", fg = "#8ccf7e", bold = true }
+]
+
+[selection]
+selected = { bg = "#2b3234", fg = "#e5c76b", bold = true }
+
+[preview]
+border = { fg = "#2b3234" }
+
